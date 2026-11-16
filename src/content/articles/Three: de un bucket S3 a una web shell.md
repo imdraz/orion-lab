@@ -1,5 +1,5 @@
 ---
-title: "HTB — Three"
+title: "Three: de un bucket S3 a una web shell"
 description: "Resolución de la máquina Three de Hack The Box: enumeración de un sitio web, subdominios, un bucket S3 expuesto y una web shell PHP."
 pubDate: 2026-11-15
 category: "laboratorios"
