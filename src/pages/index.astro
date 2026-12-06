@@ -151,10 +151,17 @@ const articles = (await getCollection('articles', ({ data }) => !data.draft)).so
     background: #080d12;
   }
 
+  :global(:root) {
+    --font-term: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+    --font-read: "IBM Plex Sans", system-ui, sans-serif;
+  }
+
   :global(body) {
     margin: 0;
     color: #d6e2e8;
-    font-family: "Cascadia Code", "Consolas", "Courier New", monospace;
+    font-family: var(--font-read);
+    font-size: 15px;
+    line-height: 1.7;
     background:
       radial-gradient(ellipse at 50% 0%, #10252b 0%, transparent 55%),
       #080d12;
@@ -169,6 +176,25 @@ const articles = (await getCollection('articles', ({ data }) => !data.draft)).so
     width: min(1100px, 100%);
     margin: 32px auto;
     padding: 0 28px;
+  }
+
+  /* Elementos de terminal: JetBrains Mono */
+  .topbar,
+  .nav-links,
+  .prompt,
+  .eyebrow,
+  .system-info,
+  .file-icon,
+  .card-footer,
+  .coming-soon,
+  .article-meta,
+  .button,
+  .status,
+  .window-title,
+  .brand,
+  h1,
+  footer {
+    font-family: var(--font-term);
   }
 
   .topbar {
@@ -346,8 +372,15 @@ const articles = (await getCollection('articles', ({ data }) => !data.draft)).so
   h2 {
     margin: 0 0 20px;
     color: #f0fdfa;
+    font-family: var(--font-read);
+    font-weight: 700;
     font-size: clamp(23px, 4vw, 34px);
-    letter-spacing: -1px;
+    letter-spacing: -0.5px;
+    text-wrap: balance;
+  }
+
+  h3 {
+    font-weight: 600;
   }
 
   .section .prompt {
@@ -477,6 +510,23 @@ const articles = (await getCollection('articles', ({ data }) => !data.draft)).so
   .cursor {
     color: #5eead4;
     animation: blink 1s steps(2, start) infinite;
+  }
+
+  /* Relieve: sombra oscura de profundidad + brillo tenue del mismo tono */
+  h1,
+  h2,
+  h3,
+  .brand,
+  .subtitle {
+    text-shadow: 0 2px 0 #030608, 0 0 18px rgb(94 234 212 / 16%);
+  }
+
+  .description,
+  .section-copy,
+  .directory-card p,
+  .article-link p,
+  .coming-soon {
+    text-shadow: 0 1px 2px rgb(0 0 0 / 70%);
   }
 
   @keyframes blink {

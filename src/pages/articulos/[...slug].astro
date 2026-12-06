@@ -30,17 +30,25 @@ const { Content } = await render(entry);
       <Content />
     </div>
   </main>
+
+  <footer class="site-footer">
+    <span>ORION.LAB © 2026</span>
+    <span>BUILT FOR LEARNING <span class="cursor">_</span></span>
+  </footer>
 </Layout>
 
 <style>
-  :global(html) {
-    background: #080d12;
+  :global(:root) {
+    --font-term: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+    --font-read: "IBM Plex Sans", system-ui, sans-serif;
   }
 
   :global(body) {
     margin: 0;
     color: #d6e2e8;
-    font-family: "Cascadia Code", "Consolas", "Courier New", monospace;
+    font-family: var(--font-read);
+    font-size: 15px;
+    line-height: 1.7;
     background:
       radial-gradient(ellipse at 50% 0%, #10252b 0%, transparent 55%),
       #080d12;
@@ -53,14 +61,14 @@ const { Content } = await render(entry);
 
   .article {
     width: min(760px, 100%);
-    margin: 48px auto;
+    margin: 48px auto 0;
     padding: 0 24px;
     color: #d6e2e8;
-    font-family: "Cascadia Code", "Consolas", "Courier New", monospace;
   }
 
   .back {
     color: #5eead4;
+    font-family: var(--font-term);
     font-size: 11px;
   }
 
@@ -69,6 +77,7 @@ const { Content } = await render(entry);
     gap: 18px;
     margin: 36px 0 12px;
     color: #65818c;
+    font-family: var(--font-term);
     font-size: 11px;
     text-transform: uppercase;
   }
@@ -80,21 +89,76 @@ const { Content } = await render(entry);
   h1 {
     margin: 0 0 16px;
     color: #f0fdfa;
-    font-size: clamp(28px, 5vw, 42px);
-    letter-spacing: -1px;
-    line-height: 1.1;
+    font-family: var(--font-read);
+    font-weight: 700;
+    font-size: clamp(28px, 5vw, 40px);
+    letter-spacing: -0.6px;
+    line-height: 1.15;
+    text-wrap: balance;
   }
 
   .description {
     color: #91a8b2;
-    font-size: 14px;
-    line-height: 1.8;
+    font-size: 15px;
+    line-height: 1.7;
   }
 
   .content {
     margin-top: 40px;
-    color: #b8cbd2;
-    font-size: 14px;
-    line-height: 1.9;
+    padding-bottom: 56px;
+    color: #c3d5db;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .content :global(h2),
+  .content :global(h3) {
+    color: #f0fdfa;
+    font-weight: 600;
+    margin: 36px 0 12px;
+  }
+
+  .content :global(code),
+  .content :global(pre) {
+    font-family: var(--font-term);
+    font-size: 13px;
+  }
+
+  .content :global(code) {
+    color: #5eead4;
+  }
+
+  .content :global(pre) {
+    padding: 14px 16px;
+    border: 1px solid #263b43;
+    background: #0c141a;
+    overflow-x: auto;
+  }
+
+  .site-footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    width: min(760px, 100%);
+    margin: 0 auto;
+    padding: 22px 24px 40px;
+    border-top: 1px solid #20323a;
+    color: #65818c;
+    font-family: var(--font-term);
+    font-size: 10px;
+  }
+
+  .cursor {
+    color: #5eead4;
+  }
+  /* Relieve: sombra oscura de profundidad + brillo tenue del mismo tono */
+  h1 {
+    text-shadow: 0 2px 0 #030608, 0 0 18px rgb(94 234 212 / 16%);
+  }
+
+  .description,
+  .content {
+    text-shadow: 0 1px 2px rgb(0 0 0 / 70%);
   }
 </style>
