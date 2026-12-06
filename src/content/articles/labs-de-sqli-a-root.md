@@ -56,8 +56,7 @@ Ese hash también se crackeó con john usando el formato `Raw-MD5`. La contrase�
 Con el usuario `admin` y la contraseña recuperada entramos al panel. La aplicación tenía un buscador de autos, y al probar algunos valores aparecieron errores de base de datos:
 
 ```
-ERROR: unterminated quoted string at or near "'"
-LINE 1: Select * from cars where name ilike '%'%'
+ERROR: unterminated quoted string at or near "'" LINE 1: Select * from cars where name ilike '%'%'
 ```
 
 Ese error indica que el valor ingresado se está metiendo directo en la consulta SQL sin sanitizar. Es un caso típico de inyección SQL.
@@ -67,8 +66,7 @@ Ese error indica que el valor ingresado se está metiendo directo en la consulta
 Para confirmar la vulnerabilidad usamos sqlmap, indicando el parámetro `search`, la cookie de sesión y el motor de base de datos:
 
 ```bash
-sqlmap -u "http://10.10.x.x/dashboard.php?search=prueba" \
-  --cookie="PHPSESSID=********" -p search --dbms=postgresql --batch
+sqlmap -u "http://10.10.x.x/dashboard.php?search=prueba" --cookie="PHPSESSID=********" -p search --dbms=postgresql --batch
 ```
 
 sqlmap confirmó varias técnicas de inyección: boolean-based, error-based, stacked queries y time-based. Eso significa que el parámetro es vulnerable de varias formas.
