@@ -6,7 +6,8 @@ const articles = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
-    pubDate: z.coerce.date().optional(),
+    // Una fecha vacía en el frontmatter (null) se trata como "sin fecha", no como 1970.
+    pubDate: z.preprocess((v) => (v == null || v === '' ? undefined : v), z.coerce.date().optional()),
     category: z.enum(['laboratorios', 'investigacion', 'herramientas', 'notas']),
     draft: z.boolean().default(false),
   }),
