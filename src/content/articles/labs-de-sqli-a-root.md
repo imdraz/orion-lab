@@ -62,7 +62,7 @@ LINE 1: Select * from cars where name ilike '%'%'
 
 Ese error indica que el valor ingresado se está metiendo directo en la consulta SQL sin sanitizar. Es un caso típico de inyección SQL.
 
-![Dashboard del catálogo MegaCorp con el buscador de autos](public/images/admin_vacciner.png)
+![Dashboard del catálogo MegaCorp con el buscador de autos](/images/admin_vacciner.png)
 
 Para confirmar la vulnerabilidad usamos sqlmap, indicando el parámetro `search`, la cookie de sesión y el motor de base de datos:
 
