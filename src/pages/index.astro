@@ -34,7 +34,7 @@ const articles = (await getCollection('articles', ({ data }) => !data.draft)).so
       <p class="prompt"><span>root@orion</span>:~$ whoami</p>
 
       <p class="eyebrow">INDEPENDENT CYBERSECURITY PROJECT</p>
-      <h1>ORION<span>.LAB</span></h1>
+      <h1>ORION<span>.LAB</span><span class="cursor">_</span></h1>
 
       <p class="subtitle">
         Explorar. <span>Comprender.</span> Proteger.
@@ -56,6 +56,8 @@ const articles = (await getCollection('articles', ({ data }) => !data.draft)).so
         <span>ACCESS: PUBLIC</span>
       </div>
     </section>
+
+    <div class="log" aria-hidden="true"></div>
 
     <section class="section" id="about">
       <p class="prompt"><span>root@orion</span>:~$ cat about.txt</p>
@@ -100,13 +102,15 @@ const articles = (await getCollection('articles', ({ data }) => !data.draft)).so
           <span class="card-footer">DIRECTORY /notes</span>
         </a>
       </div>
+      <div class="log" aria-hidden="true"></div>
+
       <div class="articles" id="publicaciones">
         {
           articles.length === 0 ? (
             <p class="coming-soon">[ INFO ] PUBLICACIONES: EN CONSTRUCCIÓN_</p>
           ) : (
             articles.map((article) => (
-              <a class="article-link" href={`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}articulos/${article.id}/`}>
+              <a class={`article-link cat-${article.data.category}`} href={`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}articulos/${article.id}/`}>
                 <span class="article-meta">
                   {article.data.category}{article.data.pubDate ? ` · ${article.data.pubDate.toLocaleDateString('es')}` : ''}
                 </span>
@@ -118,6 +122,8 @@ const articles = (await getCollection('articles', ({ data }) => !data.draft)).so
         }
       </div>
     </section>
+
+    <div class="log" aria-hidden="true"></div>
 
     <section class="section about-panel" id="contact">
       <p class="prompt"><span>root@orion</span>:~$ echo $CONTACT</p>
@@ -162,9 +168,12 @@ const articles = (await getCollection('articles', ({ data }) => !data.draft)).so
     font-family: var(--font-read);
     font-size: 15px;
     line-height: 1.7;
-    background:
+    background-color: #080d12;
+    background-image:
       radial-gradient(ellipse at 50% 0%, #10252b 0%, transparent 55%),
-      #080d12;
+      linear-gradient(rgb(94 234 212 / 4%) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(94 234 212 / 4%) 1px, transparent 1px);
+    background-size: auto, 40px 40px, 40px 40px;
   }
 
   :global(a) {
@@ -469,6 +478,51 @@ const articles = (await getCollection('articles', ({ data }) => !data.draft)).so
     line-height: 1.7;
   }
 
+  /* Esquinas cortadas, acento por categoría, entrada suave y separadores tipo línea punteada */
+  .directory-card,
+  .article-link {
+    border-left: 3px solid var(--cat, #5eead4);
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+    opacity: 0;
+    animation: enter 0.6s ease forwards;
+  }
+
+  .directory-card:hover,
+  .article-link:hover {
+    border-color: var(--cat, #5eead4);
+  }
+
+  .article-link.cat-laboratorios { --cat: #5eead4; }
+  .article-link.cat-herramientas { --cat: #fbbf24; }
+  .article-link.cat-notas { --cat: #c4a7ff; }
+  .article-link.cat-investigacion { --cat: #f9a8d4; }
+
+  .article-link .article-meta {
+    color: var(--cat, #5eead4);
+  }
+
+  .directory-grid > a:nth-child(2) { animation-delay: 0.05s; }
+  .directory-grid > a:nth-child(3) { animation-delay: 0.1s; }
+  .directory-grid > a:nth-child(4) { animation-delay: 0.15s; }
+  .articles > a { animation-delay: 0.2s; }
+
+  @keyframes enter {
+    to { opacity: 1; }
+  }
+
+  .log {
+    display: flex;
+    align-items: center;
+    margin: 52px 0 24px;
+  }
+
+  .log::before,
+  .log::after {
+    content: "";
+    flex: 1;
+    border-top: 1px dotted #263b43;
+  }
+
   .about-panel {
     margin-bottom: 12px;
   }
@@ -502,7 +556,7 @@ const articles = (await getCollection('articles', ({ data }) => !data.draft)).so
     justify-content: space-between;
     flex-wrap: wrap;
     gap: 12px;
-    padding: 25px 0;
+    padding: 25px 0 56px;
     color: #65818c;
     font-size: 10px;
   }
@@ -583,8 +637,11 @@ const articles = (await getCollection('articles', ({ data }) => !data.draft)).so
       animation: none;
     }
 
-    .directory-card {
+    .directory-card,
+    .article-link {
       transition: none;
+      animation: none;
+      opacity: 1;
     }
   }
 </style>

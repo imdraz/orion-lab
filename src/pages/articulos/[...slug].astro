@@ -49,9 +49,12 @@ const { Content } = await render(entry);
     font-family: var(--font-read);
     font-size: 15px;
     line-height: 1.7;
-    background:
+    background-color: #080d12;
+    background-image:
       radial-gradient(ellipse at 50% 0%, #10252b 0%, transparent 55%),
-      #080d12;
+      linear-gradient(rgb(94 234 212 / 4%) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(94 234 212 / 4%) 1px, transparent 1px);
+    background-size: auto, 40px 40px, 40px 40px;
   }
 
   :global(a) {
@@ -116,6 +119,16 @@ const { Content } = await render(entry);
     color: #f0fdfa;
     font-weight: 600;
     margin: 36px 0 12px;
+  }
+
+  .content :global(h2)::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 2px;
+    margin-top: 12px;
+    background: #5eead4;
+    box-shadow: 0 0 12px rgb(94 234 212 / 40%);
   }
 
   .content :global(code),
