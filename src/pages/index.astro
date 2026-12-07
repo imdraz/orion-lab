@@ -104,6 +104,14 @@ const articles = (await getCollection('articles', ({ data }) => !data.draft)).so
       </div>
       <div class="log" aria-hidden="true"></div>
 
+      <div class="filters" role="group" aria-label="Filtrar por categoría">
+        <button class="filter-btn active" type="button" data-filter="todos">[ TODOS ]</button>
+        <button class="filter-btn" type="button" data-filter="laboratorios">[ LABORATORIOS ]</button>
+        <button class="filter-btn" type="button" data-filter="herramientas">[ HERRAMIENTAS ]</button>
+        <button class="filter-btn" type="button" data-filter="notas">[ NOTAS ]</button>
+        <button class="filter-btn" type="button" data-filter="investigacion">[ INVESTIGACIÓN ]</button>
+      </div>
+
       <div class="articles" id="publicaciones">
         {
           articles.length === 0 ? (
@@ -145,6 +153,20 @@ const articles = (await getCollection('articles', ({ data }) => !data.draft)).so
       <span>BUILT FOR LEARNING <span class="cursor">_</span></span>
     </footer>
   </main>
+
+  <script>
+    const chips = document.querySelectorAll('.filter-btn');
+    const items = document.querySelectorAll('.article-link');
+    chips.forEach((chip) =>
+      chip.addEventListener('click', () => {
+        chips.forEach((c) => c.classList.toggle('active', c === chip));
+        const f = chip.dataset.filter;
+        items.forEach((a) =>
+          a.classList.toggle('hidden', f !== 'todos' && !a.classList.contains(`cat-${f}`)),
+        );
+      }),
+    );
+  </script>
 </Layout>
 
 <style>
@@ -521,6 +543,33 @@ const articles = (await getCollection('articles', ({ data }) => !data.draft)).so
     content: "";
     flex: 1;
     border-top: 1px dotted #263b43;
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 30px;
+  }
+
+  .filter-btn {
+    font-family: var(--font-term);
+    font-size: 11px;
+    cursor: pointer;
+    background: transparent;
+    color: #9aafb9;
+    border: 1px solid #263b43;
+    padding: 8px 12px;
+  }
+
+  .filter-btn:hover,
+  .filter-btn.active {
+    color: #5eead4;
+    border-color: #5eead4;
+  }
+
+  .article-link.hidden {
+    display: none;
   }
 
   .about-panel {
